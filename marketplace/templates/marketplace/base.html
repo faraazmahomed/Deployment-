@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
     <title>
         {% block title %}Shopity Marketplace{% endblock %}
     </title>
@@ -12,9 +15,14 @@
     >
 </head>
 <body class="bg-light">
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <nav
+        class="navbar navbar-expand-lg navbar-dark bg-dark mb-4"
+    >
         <div class="container">
-            <a class="navbar-brand" href="{% url 'home' %}">
+            <a
+                class="navbar-brand"
+                href="{% url 'home' %}"
+            >
                 Shopity Marketplace
             </a>
             <button
@@ -29,10 +37,16 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-            <div class="collapse navbar-collapse" id="navbarNav">
+            <div
+                class="collapse navbar-collapse"
+                id="navbarNav"
+            >
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'home' %}">
+                        <a
+                            class="nav-link"
+                            href="{% url 'home' %}"
+                        >
                             Home
                         </a>
                     </li>
@@ -44,25 +58,52 @@
                             Catalog
                         </a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'cart' %}">
-                            Cart
-                        </a>
-                    </li>
-                </ul>
-
-                <ul class="navbar-nav ms-auto align-items-lg-center">
-                    {% if user.is_authenticated %}
+                    {% if is_buyer %}
                         <li class="nav-item">
                             <a
                                 class="nav-link"
-                                href="{% url 'buyer_dashboard' %}"
+                                href="{% url 'buyer_orders' %}"
                             >
-                                Buyer Dashboard
+                                Orders
                             </a>
                         </li>
+                    {% endif %}
+                    {% if not user.is_authenticated or is_buyer %}
+                        <li class="nav-item">
+                            <a
+                                class="nav-link"
+                                href="{% url 'cart_detail' %}"
+                            >
+                                Cart
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
 
-                        {% if user_store %}
+                <ul
+                    class="navbar-nav ms-auto align-items-lg-center"
+                >
+                    {% if user.is_authenticated %}
+                        <li class="nav-item me-lg-3">
+                            <span
+                                class="badge bg-secondary"
+                            >
+                                {{ user.username }} · {{ role_label }}
+                            </span>
+                        </li>
+
+                        {% if is_buyer %}
+                            <li class="nav-item">
+                                <a
+                                    class="nav-link"
+                                    href="{% url 'buyer_dashboard' %}"
+                                >
+                                    Buyer Dashboard
+                                </a>
+                            </li>
+                        {% endif %}
+
+                        {% if is_vendor or user_store %}
                             <li class="nav-item">
                                 <a
                                     class="nav-link fw-bold text-warning"
@@ -71,9 +112,6 @@
                                     Vendor Dashboard
                                 </a>
                             </li>
-                        {% endif %}
-
-                        {% if is_vendor or user_store %}
                             <li class="nav-item me-lg-2">
                                 <a
                                     class="btn btn-outline-light btn-sm"
@@ -106,7 +144,10 @@
                         </li>
                     {% else %}
                         <li class="nav-item">
-                            <a class="nav-link" href="{% url 'login' %}">
+                            <a
+                                class="nav-link"
+                                href="{% url 'login' %}"
+                            >
                                 Login
                             </a>
                         </li>

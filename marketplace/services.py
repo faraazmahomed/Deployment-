@@ -1,8 +1,15 @@
 """Transaction and checkout service utilities."""
 
+from decimal import Decimal
+
 from django.db import transaction
 
-from .models import EmailQueue, Order, OrderItem, Product
+from .models import (
+    EmailQueue,
+    Order,
+    OrderItem,
+    Product,
+)
 
 
 class InsufficientStockError(Exception):
@@ -20,10 +27,12 @@ def process_checkout(buyer, cart_data):
         Order: Newly created order instance.
     """
     with transaction.atomic():
-        total = 0
+        total = Decimal("0.00")
         items_to_create = []
 
-        product_ids = [item["product_id"] for item in cart_data]
+        product_ids = [
+            item["product_id"] for item in cart_data
+        ]
         products = (
             Product.objects.select_for_update()
             .select_related("store")
@@ -38,14 +47,16 @@ def process_checkout(buyer, cart_data):
             if (
                 not product
                 or qty <= 0
-                or product.stock < qty
+                or product.available_stock < qty
                 or not product.is_active
                 or not product.is_published
             ):
-                prod_name = product.name if product else ""
+                prod_name = (
+                    product.name if product else ""
+                )
                 raise InsufficientStockError(
-                    f"Product {prod_name} unavailable or "
-                    "out of stock."
+                    f"Product {prod_name} unavailable "
+                    "or out of stock."
                 )
 
             product.stock -= qty
@@ -77,9 +88,11 @@ def process_checkout(buyer, cart_data):
         if buyer.email:
             EmailQueue.objects.create(
                 to_email=buyer.email,
-                subject=f"Order Confirmation #{order.id}",
+                subject=(
+                    f"Order Confirmation #{order.id}"
+                ),
                 message=(
-                    f"Thank you for your purchase! "
+                    "Thank you for your purchase! "
                     f"Order total: R{order.total_amount}"
                 ),
             )

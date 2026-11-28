@@ -10,8 +10,12 @@ class URLRoutingTests(SimpleTestCase):
     def test_public_and_catalog_urls_resolve(self):
         """Test public catalog, landing, and auth routes."""
         self.assertEqual(reverse("home"), "/")
-        self.assertEqual(reverse("product_catalog"), "/catalog/")
-        self.assertEqual(reverse("register"), "/register/")
+        self.assertEqual(
+            reverse("product_catalog"), "/catalog/"
+        )
+        self.assertEqual(
+            reverse("register"), "/register/"
+        )
         self.assertEqual(
             reverse("product_detail", kwargs={"pk": 1}),
             "/product/1/",
@@ -20,24 +24,32 @@ class URLRoutingTests(SimpleTestCase):
     def test_cart_and_checkout_urls_resolve(self):
         """Test shopping cart and checkout action routes."""
         self.assertEqual(reverse("cart"), "/cart/")
-        self.assertEqual(reverse("cart_detail"), "/cart/")
+        self.assertEqual(
+            reverse("cart_detail"), "/cart/"
+        )
         self.assertEqual(
             reverse("cart_add", kwargs={"product_id": 1}),
             "/cart/add/1/",
         )
         self.assertEqual(
-            reverse("cart_remove", kwargs={"item_id": 1}),
+            reverse(
+                "cart_remove", kwargs={"product_id": 1}
+            ),
             "/cart/remove/1/",
         )
-        self.assertEqual(reverse("checkout"), "/checkout/")
+        self.assertEqual(
+            reverse("checkout"), "/checkout/"
+        )
 
     def test_vendor_dashboard_store_and_product_urls(self):
-        """Test consolidated vendor dashboard, store, and product URLs."""
+        """Test vendor dashboard, store, and product URLs."""
         self.assertEqual(
-            reverse("vendor_dashboard"), "/vendor/dashboard/"
+            reverse("vendor_dashboard"),
+            "/vendor/dashboard/",
         )
         self.assertEqual(
-            reverse("store_create"), "/vendor/store/create/"
+            reverse("store_create"),
+            "/vendor/store/create/",
         )
         self.assertEqual(
             reverse("store_detail", kwargs={"pk": 1}),
@@ -52,21 +64,26 @@ class URLRoutingTests(SimpleTestCase):
             "/vendor/store/1/delete/",
         )
         self.assertEqual(
-            reverse("vendor_product_list"), "/vendor/products/"
+            reverse("vendor_product_list"),
+            "/vendor/products/",
         )
         self.assertEqual(
-            reverse("vendor_product_add"), "/vendor/products/add/"
+            reverse("vendor_product_add"),
+            "/vendor/products/add/",
         )
         self.assertEqual(
             reverse("vendor_product_edit", kwargs={"pk": 1}),
             "/vendor/products/1/edit/",
         )
         self.assertEqual(
-            reverse("vendor_product_delete", kwargs={"pk": 1}),
+            reverse(
+                "vendor_product_delete", kwargs={"pk": 1}
+            ),
             "/vendor/products/1/delete/",
         )
         self.assertEqual(
-            reverse("product_create"), "/vendor/product/create/"
+            reverse("product_create"),
+            "/vendor/product/create/",
         )
         self.assertEqual(
             reverse("product_edit", kwargs={"pk": 1}),
@@ -80,7 +97,8 @@ class URLRoutingTests(SimpleTestCase):
     def test_orders_reviews_and_buyer_urls_resolve(self):
         """Test vendor orders, reviews, and buyer routes."""
         self.assertEqual(
-            reverse("vendor_order_list"), "/vendor/orders/"
+            reverse("vendor_order_list"),
+            "/vendor/orders/",
         )
         self.assertEqual(
             reverse("vendor_order_detail", kwargs={"pk": 1}),
@@ -95,12 +113,14 @@ class URLRoutingTests(SimpleTestCase):
         )
         self.assertEqual(
             reverse(
-                "add_product_review", kwargs={"product_id": 1}
+                "add_product_review",
+                kwargs={"product_id": 1},
             ),
             "/product/1/review/",
         )
         self.assertEqual(
-            reverse("buyer_dashboard"), "/buyer/dashboard/"
+            reverse("buyer_dashboard"),
+            "/buyer/dashboard/",
         )
         self.assertEqual(
             reverse("buyer_orders"), "/buyer/orders/"

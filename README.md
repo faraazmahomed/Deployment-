@@ -1,92 +1,125 @@
 Shopity Marketplace
-Shopity is a modular, multi-vendor e-commerce platform built with Django. It supports role-based access for buyers, vendors, and administrators, and includes full product management, a shopping cart, and email invoice checkout workflows.
+Shopity is a modular, multi-vendor e-commerce platform built with Django. It supports role-based access for buyers, vendors, and administrators, and includes product management, a shopping cart, order checkout, password reset workflows, and email notifications.
+
+
 Features
 Multi-Vendor Store Management: Vendors can create stores, manage product catalogs, and update customer order fulfillment and tracking statuses.
-Role-Based Views & Dashboards: Distinct interfaces and permissions for Buyers, Vendors, and Administrators.
-Session Shopping Cart & Checkout: Full cart management with automated order creation and email invoice generation.
-Live Reddit Integration (Part 2): Displays top posts from community subreddits with error handling.
-Global Context Processors: Automated detection and template injection of vendor store status and cart state.
+Role-Based Views & Dashboards: Dedicated workflows and permissions for Buyers, Vendors, and Administrators.
+Session Shopping Cart & Checkout: Session-backed cart management with order creation and email invoice delivery.
+Account & Password Reset Workflows: User registration, authentication, and password reset support.
+Global Context Processors: Automatic detection and template injection of vendor store status and cart state.
+
+
 Project Structure
 shopity_projectproper/
-├── functions/                 # External integration helpers for Part 2 (e.g., Reddit feed)
-│   └── reddit.py
-├── marketplace/               # Core marketplace app
+├── marketplace/
+│   ├── management/
 │   ├── templates/
-│   │   └── marketplace/       # App HTML templates (base.html, home.html, login.html, etc.)
-│   ├── cart.py                # Session-based shopping cart logic
-│   ├── context_processors.py  # Cart context processor
-│   ├── forms.py               # Registration, store, product, review, and tracking forms
-│   ├── models.py              # Models (Store, Product, Order, OrderItem, ProductReview, ResetToken)
-│   ├── views.py               # Core web views & Reddit integration
-│   ├── views_vendor.py        # Vendor catalog & order processing logic
-│   ├── views_admin.py         # Administrative & moderation views
-│   └── urls.py                # App routing configuration
-├── shopity_projectproper/     # Project configuration directory
-│   ├── settings.py            # Global settings, MariaDB/MySQL config & context processors
-│   └── urls.py                # Root URL routing
-├── manage.py                  # Django management script
-├── README.md                  # Project documentation
-└── requirements.txt           # Project dependencies
-Getting Started
+│   │   └── marketplace/
+│   ├── admin.py
+│   ├── apps.py
+│   ├── cart.py
+│   ├── context_processors.py
+│   ├── forms.py
+│   ├── models.py
+│   ├── urls.py
+│   ├── views.py
+│   ├── views_vendor.py
+│   └── views_admin.py
+├── shopity_projectproper/
+│   ├── settings.py
+│   └── urls.py
+├── .env.example
+├── .flake8
+├── .gitignore
+├── manage.py
+├── README.md
+└── requirements.txt
+
+
 Prerequisites
 Python 3.10+
 MariaDB or MySQL Server (running locally on port 3306)
 pip package manager
 Git
+
+
 Installation & Setup
-Clone the repository and enter the project directory:
+1. Clone the Repository
+Run git clone first, then enter the project directory on a separate line:
 
-git clone https://github.com/faraazmahomed/shopity_projectproper.git
-cd shopity_projectproper
+git clone https://github.com/faraazmahomed/shopity.git
 
-(Note: If you uploaded the repository under a slightly different repository slug on GitHub, update the URL above to match your exact live repository link.)
-
-Create and activate a virtual environment:
-
+cd shopity
+2. Create and Activate a Virtual Environment
 Windows (PowerShell):
 
 python -m venv .venv
+
 .venv\Scripts\Activate.ps1
 
 macOS / Linux:
 
 python3 -m venv .venv
+
 source .venv/bin/activate
-
-Install dependencies:
-
+3. Install Dependencies
 pip install -r requirements.txt
+4. Configure Environment Variables (.env.example to .env)
+Because .env is listed in .gitignore and excluded from version control, copy .env.example to .env and populate your local database and email credentials:
 
-Configure the MariaDB / MySQL database and user:
+Windows (PowerShell):
 
+Copy-Item .env.example .env
+
+macOS / Linux:
+
+cp .env.example .env
+
+Open .env in your editor and configure your database variables (DB_NAME, DB_USER, DB_PASSWORD, DB_HOST, DB_PORT) and email variables.
+5. Configure Email Settings
+Shopity uses Django's email backend for order invoices and password reset emails. Configure the email variables in your .env file:
+
+EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend
+EMAIL_HOST=smtp.example.com
+EMAIL_PORT=587
+EMAIL_USE_TLS=True
+EMAIL_HOST_USER=your-email@example.com
+EMAIL_HOST_PASSWORD=your-app-password
+DEFAULT_FROM_EMAIL=Shopity <no-reply@example.com>
+
+For local testing without sending external emails, you can set EMAIL_BACKEND=django.core.mail.backends.console.EmailBackend in .env so outgoing messages print directly to the terminal running runserver.
+For SMTP providers such as Gmail, use an App Password rather than your regular account password, and verify EMAIL_PORT (587 for TLS or 465 for SSL) matches your provider's requirements.
+6. Configure the MariaDB / MySQL Database and User
 Log in to your MariaDB or MySQL shell as root:
 
 mysql -u root -p
 
-Run the following SQL commands to create the database and user expected by shopity_projectproper/settings.py:
+Run the following SQL statements one by one to create the database and user:
 
 CREATE DATABASE shopity_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER 'shopity_user'@'127.0.0.1' IDENTIFIED BY 'secure_password123';
+
+CREATE USER 'shopity_user'@'127.0.0.1' IDENTIFIED BY 'change_me_password';
+
 GRANT ALL PRIVILEGES ON shopity_db.* TO 'shopity_user'@'127.0.0.1';
+
 FLUSH PRIVILEGES;
+
 EXIT;
-
-(Optional: If you prefer to use your own database name, username, or password, update the DATABASES dictionary in shopity_projectproper/settings.py accordingly.)
-
-Apply database migrations:
+7. Apply Database Migrations
+Run makemigrations first, then run migrate on its own line:
 
 python manage.py makemigrations
+
 python manage.py migrate
-
-Create a superuser (optional):
-
+8. Create a Superuser (Optional)
 python manage.py createsuperuser
-
-Run the development server:
-
+9. Run the Development Server
 python manage.py runserver
 
-Open your browser and navigate to http://127.0.0.1:8000/.
+Open your browser and visit http://127.0.0.1:8000/.
+
+
 Important Endpoints
 Home Page: http://127.0.0.1:8000/
 Product Catalog: http://127.0.0.1:8000/catalog/

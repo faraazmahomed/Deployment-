@@ -37,12 +37,25 @@ def _user_is_vendor(user):
         return False
     return (
         user.groups.filter(name="Vendors").exists()
+        or user.is_staff
         or Store.objects.filter(owner=user).exists()
     )
 
 
+def _block_vendor_buyer_action(request):
+    """Redirect vendors away from buyer-only actions."""
+    if _user_is_vendor(request.user):
+        messages.info(
+            request,
+            "Vendor accounts cannot use buyer cart or "
+            "orders. Register as a buyer to purchase.",
+        )
+        return redirect("vendor_dashboard")
+    return None
+
+
 class RoleBasedLoginView(LoginView):
-    """Route authenticated users by role and store state."""
+    """Route authenticated users by role."""
 
     template_name = "marketplace/login.html"
 
@@ -53,8 +66,6 @@ class RoleBasedLoginView(LoginView):
             return "/management/vendors/"
 
         if user.groups.filter(name="Vendors").exists():
-            if not Store.objects.filter(owner=user).exists():
-                return "/vendor/store/create/"
             return "/vendor/dashboard/"
 
         return "/buyer/dashboard/"
@@ -63,7 +74,9 @@ class RoleBasedLoginView(LoginView):
 def home(request):
     """Render the homepage with active products."""
     if hasattr(Product, "is_active"):
-        products = Product.objects.filter(is_active=True)[:8]
+        products = Product.objects.filter(
+            is_active=True
+        )[:8]
     else:
         products = Product.objects.all()[:8]
     return render(
@@ -84,9 +97,11 @@ def product_catalog(request):
 
 
 def product_detail(request, pk):
-    """Display detailed information for a single product."""
+    """Display product details and review history."""
     product = get_object_or_404(Product, pk=pk)
-    reviews = ProductReview.objects.filter(product=product)
+    reviews = ProductReview.objects.filter(
+        product=product
+    ).select_related("user")
     review_form = ProductReviewForm()
 
     is_vendor = _user_is_vendor(request.user)
@@ -94,15 +109,10 @@ def product_detail(request, pk):
         request.user.is_authenticated
         and product.store.owner == request.user
     )
-    has_reviewed = (
-        request.user.is_authenticated
-        and reviews.filter(user=request.user).exists()
-    )
     can_review = (
         request.user.is_authenticated
         and not is_vendor
         and not is_store_owner
-        and not has_reviewed
     )
 
     return render(
@@ -114,24 +124,26 @@ def product_detail(request, pk):
             "form": review_form,
             "review_form": review_form,
             "can_review": can_review,
-            "has_reviewed": has_reviewed,
         },
     )
 
 
 @login_required(login_url="login")
 def add_product_review(request, product_id):
-    """Create a product review and verify purchase."""
+    """Create a timestamped review over time."""
     product = get_object_or_404(Product, pk=product_id)
 
-    if _user_is_vendor(
-        request.user
-    ) or product.store.owner == request.user:
+    if (
+        _user_is_vendor(request.user)
+        or product.store.owner == request.user
+    ):
         messages.error(
             request,
             "Vendors cannot submit customer reviews.",
         )
-        return redirect("product_detail", pk=product.pk)
+        return redirect(
+            "product_detail", pk=product.pk
+        )
 
     if request.method == "POST":
         form = ProductReviewForm(request.POST)
@@ -141,28 +153,46 @@ def add_product_review(request, product_id):
             review.user = request.user
 
             if hasattr(review, "is_verified"):
-                review.is_verified = OrderItem.objects.filter(
-                    order__user=request.user,
-                    product=product,
-                ).exists()
+                review.is_verified = (
+                    OrderItem.objects.filter(
+                        order__user=request.user,
+                        product=product,
+                    ).exists()
+                )
 
             review.save()
             messages.success(
-                request, "Review added successfully."
+                request,
+                "Review recorded to track views over time.",
             )
-            return redirect("product_detail", pk=product.pk)
+            return redirect(
+                "product_detail", pk=product.pk
+            )
     else:
         form = ProductReviewForm()
+
+    reviews = ProductReview.objects.filter(
+        product=product
+    ).select_related("user")
     return render(
         request,
-        "marketplace/product_review_form.html",
-        {"form": form, "product": product},
+        "marketplace/product_detail.html",
+        {
+            "product": product,
+            "reviews": reviews,
+            "form": form,
+            "review_form": form,
+            "can_review": True,
+        },
     )
 
 
 @login_required(login_url="login")
 def cart_detail(request):
     """Display the contents of the session cart."""
+    blocked = _block_vendor_buyer_action(request)
+    if blocked:
+        return blocked
     cart_obj = Cart(request)
     return render(
         request,
@@ -171,16 +201,13 @@ def cart_detail(request):
     )
 
 
-@login_required(login_url="login")
-def cart(request):
-    """Alias for cart_detail URL reversal."""
-    return redirect("cart_detail")
-
-
 @require_POST
 @login_required(login_url="login")
 def cart_add(request, product_id):
     """Add a product item to the session cart."""
+    blocked = _block_vendor_buyer_action(request)
+    if blocked:
+        return blocked
     cart_obj = Cart(request)
     product = get_object_or_404(Product, pk=product_id)
     quantity = int(request.POST.get("quantity", 1))
@@ -202,6 +229,9 @@ def cart_add(request, product_id):
 @login_required(login_url="login")
 def cart_remove(request, product_id):
     """Remove a product item from the session cart."""
+    blocked = _block_vendor_buyer_action(request)
+    if blocked:
+        return blocked
     cart_obj = Cart(request)
     product = get_object_or_404(Product, pk=product_id)
     cart_obj.remove(product)
@@ -214,10 +244,15 @@ def cart_remove(request, product_id):
 @login_required(login_url="login")
 def checkout(request):
     """Convert cart items into an order and email invoice."""
+    blocked = _block_vendor_buyer_action(request)
+    if blocked:
+        return blocked
     cart_obj = Cart(request)
 
     if not len(cart_obj):
-        messages.warning(request, "Your cart is empty.")
+        messages.warning(
+            request, "Your cart is empty."
+        )
         return redirect("cart_detail")
 
     if request.method == "POST":
@@ -256,8 +291,8 @@ def checkout(request):
             f"Thank you for your order! Here is your "
             f"invoice for Order #{order.id}:\n\n"
             + "\n".join(invoice_lines)
-            + f"\n\nTotal Amount: R{order.total_amount}\n\n"
-            f"Status: Pending Processing\n\n"
+            + f"\n\nTotal Amount: R{order.total_amount}"
+            f"\n\nStatus: Pending Processing\n\n"
             f"Thank you for shopping with Shopity!"
         )
 
@@ -280,7 +315,8 @@ def checkout(request):
         cart_obj.clear()
         messages.success(
             request,
-            "Order placed! An invoice has been emailed.",
+            "Order placed! An invoice has been "
+            "emailed.",
         )
         return redirect("buyer_orders")
 
@@ -294,6 +330,9 @@ def checkout(request):
 @login_required(login_url="login")
 def buyer_orders(request):
     """Display all orders placed by the current buyer."""
+    blocked = _block_vendor_buyer_action(request)
+    if blocked:
+        return blocked
     orders = Order.objects.filter(
         user=request.user
     ).prefetch_related("items__product")
@@ -305,7 +344,7 @@ def buyer_orders(request):
 
 
 def register(request):
-    """Handle new user registration and automatic login."""
+    """Handle new user registration and login."""
     if request.method == "POST":
         form = RegisterForm(request.POST)
         if form.is_valid():
@@ -315,14 +354,11 @@ def register(request):
                 request, "Registration successful!"
             )
 
-            if (
-                user.groups.filter(name="Vendors").exists()
-                and not Store.objects.filter(
-                    owner=user
-                ).exists()
-            ):
-                return redirect("store_create")
-            return redirect("home")
+            if user.groups.filter(
+                name="Vendors"
+            ).exists():
+                return redirect("vendor_dashboard")
+            return redirect("buyer_dashboard")
     else:
         form = RegisterForm()
     return render(
@@ -335,25 +371,33 @@ def register(request):
 def password_reset_request(request):
     """Generate and send a password reset token email."""
     if request.method == "POST":
-        email = request.POST.get("email")
+        email = (
+            request.POST.get("email") or ""
+        ).strip()
         user_model = get_user_model()
-        try:
-            user = user_model.objects.get(email=email)
-            raw_token = ResetToken.generate_token(user)
+        users = user_model.objects.filter(
+            email__iexact=email
+        )
+        for user in users:
+            raw_token = ResetToken.generate_token(
+                user
+            )
             reset_path = reverse(
                 "password_reset_confirm",
                 kwargs={"token": raw_token},
             )
-            reset_url = request.build_absolute_uri(reset_path)
+            reset_url = request.build_absolute_uri(
+                reset_path
+            )
 
             message = (
                 f"Hi {user.username},\n\n"
                 f"You requested a password reset for "
-                f"Shopity. Click the link below (valid for "
-                f"1 hour):\n\n"
+                f"Shopity. Click the link below (valid "
+                f"for 1 hour):\n\n"
                 f"{reset_url}\n\n"
-                f"If you didn't request this, ignore this "
-                f"email."
+                f"If you didn't request this, ignore "
+                f"this email."
             )
 
             send_mail(
@@ -367,11 +411,10 @@ def password_reset_request(request):
                 recipient_list=[email],
                 fail_silently=True,
             )
-        except user_model.DoesNotExist:
-            pass
 
         return render(
-            request, "marketplace/password_reset_done.html"
+            request,
+            "marketplace/password_reset_done.html",
         )
 
     return render(
@@ -380,7 +423,7 @@ def password_reset_request(request):
 
 
 def password_reset_confirm(request, token):
-    """Validate password reset token and update password."""
+    """Validate reset token and update password."""
     token_hash = hashlib.sha256(
         token.encode("utf-8")
     ).hexdigest()
@@ -423,6 +466,9 @@ def password_reset_confirm(request, token):
 @login_required(login_url="login")
 def buyer_dashboard(request):
     """Display recent orders for the buyer dashboard."""
+    blocked = _block_vendor_buyer_action(request)
+    if blocked:
+        return blocked
     orders = Order.objects.filter(
         user=request.user
     ).order_by("-created_at")[:5]

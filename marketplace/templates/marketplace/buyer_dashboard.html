@@ -1,21 +1,36 @@
-{% extends 'base.html' %}
+{% extends "marketplace/base.html" %}
 
 {% block title %}Buyer Dashboard - Shopity Marketplace{% endblock %}
 
 {% block content %}
-<div class="row mb-4">
-    <div class="col-12">
+<div class="row mb-4 align-items-center">
+    <div class="col-md-8">
         <h2>Buyer Dashboard</h2>
-        <p class="text-muted">Welcome back, {{ user.username }}! Here is an overview of your recent purchases and account details.</p>
+        <p class="text-muted mb-0">
+            Welcome back, {{ user.username }}! View your recent orders
+            below, or use the navigation menu for Catalog and Orders.
+        </p>
+    </div>
+    <div class="col-md-4 text-md-end mt-2 mt-md-0">
+        <span class="badge bg-primary fs-6">
+            Profile: {{ user.username }} · {{ role_label|default:"Buyer" }}
+        </span>
     </div>
 </div>
 
 <div class="row">
     <div class="col-md-12">
         <div class="card shadow-sm mb-4">
-            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <div
+                class="card-header bg-primary text-white d-flex justify-content-between align-items-center"
+            >
                 <h5 class="mb-0">My Recent Orders</h5>
-                <a href="{% url 'buyer_orders' %}" class="text-white text-decoration-underline small">View All Orders</a>
+                <a
+                    href="{% url 'buyer_orders' %}"
+                    class="text-white text-decoration-underline small"
+                >
+                    View All Orders
+                </a>
             </div>
             <div class="card-body">
                 {% if orders %}
@@ -31,17 +46,30 @@
                             <tbody>
                                 {% for order in orders %}
                                     <tr>
-                                        <td><a href="{% url 'buyer_orders' %}">#{{ order.id }}</a></td>
-                                        <td>{{ order.created_at|date:"M d, Y H:i" }}</td>
-                                        <td><span class="badge bg-secondary text-uppercase">{{ order.status }}</span></td>
+                                        <td>
+                                            <a href="{% url 'buyer_orders' %}">
+                                                #{{ order.id }}
+                                            </a>
+                                        </td>
+                                        <td>
+                                            {{ order.created_at|date:"M d, Y H:i" }}
+                                        </td>
+                                        <td>
+                                            <span
+                                                class="badge bg-secondary text-uppercase"
+                                            >
+                                                {{ order.status }}
+                                            </span>
+                                        </td>
                                     </tr>
                                 {% endfor %}
                             </tbody>
                         </table>
                     </div>
                 {% else %}
-                    <p class="text-muted mb-0">You have not placed any orders yet. Browse our catalog to start shopping!</p>
-                    <a href="{% url 'product_catalog' %}" class="btn btn-outline-primary mt-3">Browse Products</a>
+                    <p class="text-muted mb-0">
+                        You have not placed any orders yet.
+                    </p>
                 {% endif %}
             </div>
         </div>

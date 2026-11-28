@@ -10,8 +10,6 @@ import secrets
 
 from django.conf import settings
 from django.db import models
-from django.db.models import Sum
-from django.db.models.functions import Coalesce
 from django.utils import timezone
 
 
@@ -55,18 +53,8 @@ class Product(models.Model):
 
     @property
     def available_stock(self):
-        """Return stock minus quantities in active/pending orders."""
-        reserved = (
-            self.orderitem_set.exclude(
-                order__status__iexact="cancelled"
-            )
-            .exclude(item_status__iexact="cancelled")
-            .exclude(order__status__iexact="completed")
-            .exclude(item_status__iexact="delivered")
-            .aggregate(total=Coalesce(Sum("quantity"), 0))
-            .get("total", 0)
-        )
-        return max(self.stock - reserved, 0)
+        """Return current available stock for the product."""
+        return max(self.stock, 0)
 
     def __str__(self):
         """Return the product name."""
@@ -74,7 +62,13 @@ class Product(models.Model):
 
 
 class ProductReview(models.Model):
-    """Customer feedback ratings and written comments."""
+    """Longitudinal customer feedback ratings and comments."""
+
+    STAGE_CHOICES = [
+        ("PRE_PURCHASE", "Before Purchase"),
+        ("INITIAL_USE", "Initial Experience"),
+        ("ONGOING_USE", "Ongoing Experience"),
+    ]
 
     product = models.ForeignKey(
         Product,
@@ -85,6 +79,11 @@ class ProductReview(models.Model):
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
     )
+    stage = models.CharField(
+        max_length=20,
+        choices=STAGE_CHOICES,
+        default="INITIAL_USE",
+    )
     rating = models.IntegerField(
         choices=[(i, str(i)) for i in range(1, 6)],
         default=5,
@@ -93,11 +92,17 @@ class ProductReview(models.Model):
     is_verified = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
+    class Meta:
+        """Order reviews chronologically over time."""
+
+        ordering = ["-created_at"]
+
     def __str__(self):
-        """Return summary string with reviewer and rating."""
+        """Return reviewer, product, stage, and rating."""
         return (
             f"{self.user.username} - "
-            f"{self.product.name} ({self.rating}★)"
+            f"{self.product.name} "
+            f"({self.stage}, {self.rating}★)"
         )
 
 

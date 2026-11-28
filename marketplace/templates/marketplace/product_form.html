@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+{% extends "marketplace/base.html" %}
 
 {% block title %}
     {% if product %}
@@ -35,7 +35,9 @@
                             class="img-thumbnail"
                             style="max-height: 180px;"
                         >
-                        <div class="small text-muted mt-1">Current image</div>
+                        <div class="small text-muted mt-1">
+                            Current image
+                        </div>
                     </div>
                 {% endif %}
 

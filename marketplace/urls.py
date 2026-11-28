@@ -1,4 +1,4 @@
-"""Marketplace URL routing configurations for Shopity Marketplace."""
+"""Marketplace URL routing configurations for Shopity."""
 
 from django.contrib.auth import views as auth_views
 from django.urls import path
@@ -121,7 +121,11 @@ urlpatterns = [
         auth_views.LogoutView.as_view(),
         name="logout",
     ),
-    path("register/", views.register, name="register"),
+    path(
+        "register/",
+        views.register,
+        name="register",
+    ),
     path(
         "password-reset/",
         views.password_reset_request,
@@ -166,23 +170,39 @@ urlpatterns = [
         views.add_product_review,
         name="add_product_review",
     ),
-    path("cart/", views.cart_detail, name="cart_detail"),
-    path("cart/", views.cart_detail, name="cart"),
+    path(
+        "cart/",
+        views.cart_detail,
+        name="cart",
+    ),
+    path(
+        "cart/",
+        views.cart_detail,
+        name="cart_detail",
+    ),
     path(
         "cart/add/<int:product_id>/",
         views.cart_add,
         name="cart_add",
     ),
     path(
-        "cart/remove/<int:item_id>/",
+        "cart/remove/<int:product_id>/",
         views.cart_remove,
         name="cart_remove",
     ),
-    path("checkout/", views.checkout, name="checkout"),
+    path(
+        "checkout/",
+        views.checkout,
+        name="checkout",
+    ),
     path(
         "buyer/dashboard/",
         views.buyer_dashboard,
         name="buyer_dashboard",
     ),
-    path("buyer/orders/", views.buyer_orders, name="buyer_orders"),
+    path(
+        "buyer/orders/",
+        views.buyer_orders,
+        name="buyer_orders",
+    ),
 ]

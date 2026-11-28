@@ -24,7 +24,7 @@ from .utils import ensure_vendor_group_permissions
 
 @login_required(login_url="login")
 def vendor_dashboard(request):
-    """Display vendor stores, active store, products, and orders."""
+    """Display vendor stores, products, and incoming orders."""
     ensure_vendor_group_permissions()
     stores = Store.objects.filter(
         owner=request.user
@@ -45,7 +45,9 @@ def vendor_dashboard(request):
     )
     order_items = OrderItem.objects.filter(
         product__store__in=stores
-    ).select_related("order", "product", "product__store")
+    ).select_related(
+        "order", "product", "product__store"
+    )
     return render(
         request,
         "marketplace/vendor_dashboard.html",
@@ -55,6 +57,7 @@ def vendor_dashboard(request):
             "store": active_store,
             "products": products,
             "order_items": order_items,
+            "needs_store_setup": not stores.exists(),
         },
     )
 
@@ -173,9 +176,9 @@ def vendor_product_add(request):
     ).order_by("id")
     if not vendor_stores.exists():
         messages.warning(
-            request, "You must create a store first."
+            request, "Create a store first on your dashboard."
         )
-        return redirect("store_create")
+        return redirect("vendor_dashboard")
 
     requested_store_id = (
         request.POST.get("store")
@@ -208,7 +211,9 @@ def vendor_product_add(request):
             return redirect("vendor_product_list")
     else:
         initial = (
-            {"store": default_store} if default_store else {}
+            {"store": default_store}
+            if default_store
+            else {}
         )
         form = ProductForm(initial=initial)
         if "store" in form.fields:
@@ -231,7 +236,7 @@ def vendor_product_add(request):
     "marketplace.change_product", raise_exception=True
 )
 def vendor_product_edit(request, pk):
-    """Edit a product belonging to any of vendor's stores."""
+    """Edit a product belonging to vendor's stores."""
     stores = Store.objects.filter(owner=request.user)
     product = get_object_or_404(
         Product, pk=pk, store__in=stores
@@ -270,7 +275,7 @@ def vendor_product_edit(request, pk):
     "marketplace.delete_product", raise_exception=True
 )
 def vendor_product_delete(request, pk):
-    """Delete a product belonging to any of vendor's stores."""
+    """Delete a product belonging to vendor's stores."""
     stores = Store.objects.filter(owner=request.user)
     product = get_object_or_404(
         Product, pk=pk, store__in=stores
@@ -295,7 +300,9 @@ def vendor_order_list(request):
     stores = Store.objects.filter(owner=request.user)
     order_items = OrderItem.objects.filter(
         product__store__in=stores
-    ).select_related("order", "product", "product__store")
+    ).select_related(
+        "order", "product", "product__store"
+    )
     return render(
         request,
         "marketplace/vendor_order_list.html",
@@ -313,11 +320,14 @@ def vendor_order_detail(request, pk):
     order = order_item.order
 
     if request.method == "POST":
-        form = OrderStatusForm(request.POST, instance=order)
+        form = OrderStatusForm(
+            request.POST, instance=order
+        )
         if form.is_valid():
             form.save()
             messages.success(
-                request, "Order status updated successfully."
+                request,
+                "Order status updated successfully.",
             )
             return redirect(
                 "vendor_order_detail", pk=order_item.pk
@@ -364,7 +374,7 @@ def update_order_item_status(request, pk):
 
 @login_required(login_url="login")
 def update_shipment_tracking(request, item_id):
-    """Update tracking details and mark an order item shipped."""
+    """Update tracking details and mark item shipped."""
     stores = Store.objects.filter(owner=request.user)
     item = get_object_or_404(
         OrderItem, id=item_id, product__store__in=stores

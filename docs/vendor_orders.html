@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Fulfillment - Highveld Roasters</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Shopity Marketplace</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link " href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="product_catalog.html">Catalog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="buyer_orders.html">Orders</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="cart_detail.html">Cart</a>
+                    </li>
+                </ul>
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item me-lg-3">
+                        <span class="badge bg-secondary">Demo User · Vendor &amp; Buyer</span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="buyer_dashboard.html">Buyer Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold text-warning active" href="vendor_dashboard.html">Vendor Dashboard</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-light" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            All Pages
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">Vendor Management</h6></li>
+                            <li><a class="dropdown-item" href="vendor_dashboard.html">Vendor Dashboard</a></li>
+                            <li><a class="dropdown-item" href="store_form.html">Create / Edit Store</a></li>
+                            <li><a class="dropdown-item" href="store_detail.html">Storefront View</a></li>
+                            <li><a class="dropdown-item" href="store_confirm_delete.html">Delete Store</a></li>
+                            <li><a class="dropdown-item" href="vendor_product_list.html">Vendor Products</a></li>
+                            <li><a class="dropdown-item" href="vendor_product_form.html">Vendor Product Form</a></li>
+                            <li><a class="dropdown-item" href="vendor_product_confirm_delete.html">Vendor Delete Product</a></li>
+                            <li><a class="dropdown-item" href="vendor_order_list.html">Incoming Orders</a></li>
+                            <li><a class="dropdown-item" href="vendor_order_detail.html">Vendor Order Detail</a></li>
+                            <li><a class="dropdown-item" href="vendor_orders.html">Order Fulfillment</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Catalog &amp; Admin</h6></li>
+                            <li><a class="dropdown-item" href="product_detail.html">Product Detail</a></li>
+                            <li><a class="dropdown-item" href="product_form.html">Product Form</a></li>
+                            <li><a class="dropdown-item" href="product_confirm_delete.html">Delete Product</a></li>
+                            <li><a class="dropdown-item" href="checkout.html">Checkout</a></li>
+                            <li><a class="dropdown-item" href="admin_moderation_queue.html">Moderation Queue</a></li>
+                            <li><a class="dropdown-item" href="admin_vendor_list.html">Vendor Applications</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="login.html">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="register.html">Register</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="container py-2 mb-5">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+              <h2>Order Fulfillment</h2>
+              <p class="text-muted mb-0">
+                Manage shipping and tracking for Highveld Roasters
+              </p>
+            </div>
+            <a href="vendor_dashboard.html" class="btn btn-outline-secondary">&larr; Back to Dashboard</a>
+          </div>
+
+          <div class="card shadow-sm">
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-bordered align-middle mb-0 bg-white">
+                  <thead class="table-dark">
+                    <tr>
+                      <th scope="col">Order #</th>
+                      <th scope="col">Buyer &amp; Shipping</th>
+                      <th scope="col">Product</th>
+                      <th scope="col">Qty</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Tracking Number</th>
+                      <th scope="col" class="text-center">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <strong>#1048</strong><br>
+                        <small class="text-muted">2026-11-27 09:15</small>
+                      </td>
+                      <td>
+                        <strong>lerato_k</strong><br>
+                        <small class="text-muted">14 Bath Avenue, Rosebank, Johannesburg, 2196</small>
+                      </td>
+                      <td>Single-Origin Ethiopian Beans</td>
+                      <td>2</td>
+                      <td>
+                        <select name="item_status" class="form-select form-select-sm">
+                          <option value="PROCESSING" selected>Processing</option>
+                          <option value="SHIPPED">Shipped</option>
+                          <option value="DELIVERED">Delivered</option>
+                        </select>
+                      </td>
+                      <td>
+                        <input type="text" name="tracking_number" value="TCG-8841209-ZA" placeholder="Add tracking #" class="form-control form-control-sm">
+                      </td>
+                      <td class="text-center">
+                        <button type="button" class="btn btn-primary btn-sm" onclick="alert('Static preview: Fulfillment status and tracking saved.')">Update</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <strong>#1045</strong><br>
+                        <small class="text-muted">2026-11-26 16:40</small>
+                      </td>
+                      <td>
+                        <strong>david_m</strong><br>
+                        <small class="text-muted">88 Kloof Street, Gardens, Cape Town, 8001</small>
+                      </td>
+                      <td>Joburg Morning Espresso Blend</td>
+                      <td>1</td>
+                      <td>
+                        <select name="item_status" class="form-select form-select-sm">
+                          <option value="PROCESSING" selected>Processing</option>
+                          <option value="SHIPPED">Shipped</option>
+                          <option value="DELIVERED">Delivered</option>
+                        </select>
+                      </td>
+                      <td>
+                        <input type="text" name="tracking_number" value="" placeholder="Add tracking #" class="form-control form-control-sm">
+                      </td>
+                      <td class="text-center">
+                        <button type="button" class="btn btn-primary btn-sm" onclick="alert('Static preview: Fulfillment status and tracking saved.')">Update</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

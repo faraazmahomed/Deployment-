@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Single-Origin Ethiopian Beans - Shopity</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Shopity Marketplace</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link " href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="product_catalog.html">Catalog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="buyer_orders.html">Orders</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="cart_detail.html">Cart</a>
+                    </li>
+                </ul>
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item me-lg-3">
+                        <span class="badge bg-secondary">Demo User · Vendor &amp; Buyer</span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="buyer_dashboard.html">Buyer Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold text-warning " href="vendor_dashboard.html">Vendor Dashboard</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-light" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            All Pages
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">Vendor Management</h6></li>
+                            <li><a class="dropdown-item" href="vendor_dashboard.html">Vendor Dashboard</a></li>
+                            <li><a class="dropdown-item" href="store_form.html">Create / Edit Store</a></li>
+                            <li><a class="dropdown-item" href="store_detail.html">Storefront View</a></li>
+                            <li><a class="dropdown-item" href="store_confirm_delete.html">Delete Store</a></li>
+                            <li><a class="dropdown-item" href="vendor_product_list.html">Vendor Products</a></li>
+                            <li><a class="dropdown-item" href="vendor_product_form.html">Vendor Product Form</a></li>
+                            <li><a class="dropdown-item" href="vendor_product_confirm_delete.html">Vendor Delete Product</a></li>
+                            <li><a class="dropdown-item" href="vendor_order_list.html">Incoming Orders</a></li>
+                            <li><a class="dropdown-item" href="vendor_order_detail.html">Vendor Order Detail</a></li>
+                            <li><a class="dropdown-item" href="vendor_orders.html">Order Fulfillment</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Catalog &amp; Admin</h6></li>
+                            <li><a class="dropdown-item" href="product_detail.html">Product Detail</a></li>
+                            <li><a class="dropdown-item" href="product_form.html">Product Form</a></li>
+                            <li><a class="dropdown-item" href="product_confirm_delete.html">Delete Product</a></li>
+                            <li><a class="dropdown-item" href="checkout.html">Checkout</a></li>
+                            <li><a class="dropdown-item" href="admin_moderation_queue.html">Moderation Queue</a></li>
+                            <li><a class="dropdown-item" href="admin_vendor_list.html">Vendor Applications</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="login.html">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="register.html">Register</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="container py-2" style="max-width: 900px;">
+            <a href="product_catalog.html" class="btn btn-outline-secondary mb-3">&larr; Back to Catalog</a>
+
+            <div class="card mb-4 shadow-sm">
+                <div class="row g-0">
+                    <div class="col-md-5">
+                        <div class="bg-secondary text-white d-flex align-items-center justify-content-center rounded-start w-100 h-100" style="min-height: 300px;">
+                            Artisan Roast Coffee
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="card-body p-4">
+                            <h1 class="card-title h2 mb-2">Single-Origin Ethiopian Beans</h1>
+                            <p class="text-muted mb-3">
+                                Sold by <strong><a href="store_detail.html" class="text-decoration-none">Highveld Roasters</a></strong>
+                                | Category: Specialty Coffee &amp; Tea
+                            </p>
+
+                            <hr>
+
+                            <div class="d-flex align-items-center justify-content-between my-3">
+                                <h2 class="text-primary fw-bold mb-0">R240.00</h2>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="fs-5 text-warning fw-bold">★ 4.8 / 5.0</span>
+                                    <span class="text-muted">(2 reviews)</span>
+                                </div>
+                            </div>
+
+                            <p class="fs-5 text-secondary my-3">
+                                Small-batch washed Yirgacheffe whole beans roasted weekly in Johannesburg, offering bright citrus acidity and floral notes.
+                            </p>
+                            <p class="text-muted small">
+                                Stock Available: <strong>24</strong>
+                            </p>
+
+                            <form action="cart_detail.html" method="get" class="d-flex align-items-center gap-2 mt-4">
+                                <input type="number" name="quantity" value="1" min="1" max="24" class="form-control" style="width: 100px;" required>
+                                <button type="submit" class="btn btn-success px-4">Add to Cart</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4 shadow-sm border-primary">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Record a Review (Before Purchase or During Use)</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted small">
+                        You can submit multiple reviews over time as your experience with this product develops.
+                    </p>
+                    <form onsubmit="event.preventDefault(); alert('Static preview: Review submitted.');">
+                        <div class="mb-3">
+                            <label for="review_stage" class="form-label">Experience Stage</label>
+                            <select id="review_stage" class="form-select">
+                                <option value="first_impressions">First Impressions</option>
+                                <option value="in_use">Ongoing Use</option>
+                                <option value="long_term">Long-Term Follow-up</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="review_rating" class="form-label">Rating</label>
+                            <select id="review_rating" class="form-select">
+                                <option value="5">5 - Excellent</option>
+                                <option value="4">4 - Good</option>
+                                <option value="3">3 - Average</option>
+                                <option value="2">2 - Fair</option>
+                                <option value="1">1 - Poor</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="review_comment" class="form-label">Feedback</label>
+                            <textarea id="review_comment" class="form-control" rows="3" placeholder="Share your experience..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit Review</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mb-5">
+                <div class="card-header bg-white">
+                    <h4 class="mb-0">Customer Reviews Over Time</h4>
+                </div>
+                <div class="card-body">
+                    <div class="border-bottom pb-3 mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <div>
+                                <strong>lerato_k</strong>
+                                <span class="badge bg-info text-dark ms-2">Ongoing Use</span>
+                                <span class="badge bg-success ms-1">Verified Purchase</span>
+                            </div>
+                            <small class="text-muted">Nov 22, 2026 10:15</small>
+                        </div>
+                        <div class="text-warning mb-2">★★★★★</div>
+                        <p class="mb-0">Super fresh roast and holds its aroma well in an airtight canister after two weeks.</p>
+                    </div>
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <div>
+                                <strong>david_m</strong>
+                                <span class="badge bg-info text-dark ms-2">First Impressions</span>
+                                <span class="badge bg-secondary ms-1">Unverified Review</span>
+                            </div>
+                            <small class="text-muted">Nov 18, 2026 16:40</small>
+                        </div>
+                        <div class="text-warning mb-2">★★★★☆</div>
+                        <p class="mb-0">Great pour-over clarity and clean finish.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

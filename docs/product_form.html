@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product - Shopity Marketplace</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Shopity Marketplace</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link " href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="product_catalog.html">Catalog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="buyer_orders.html">Orders</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="cart_detail.html">Cart</a>
+                    </li>
+                </ul>
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item me-lg-3">
+                        <span class="badge bg-secondary">Demo User · Vendor &amp; Buyer</span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="buyer_dashboard.html">Buyer Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold text-warning " href="vendor_dashboard.html">Vendor Dashboard</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-light" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            All Pages
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">Vendor Management</h6></li>
+                            <li><a class="dropdown-item" href="vendor_dashboard.html">Vendor Dashboard</a></li>
+                            <li><a class="dropdown-item" href="store_form.html">Create / Edit Store</a></li>
+                            <li><a class="dropdown-item" href="store_detail.html">Storefront View</a></li>
+                            <li><a class="dropdown-item" href="store_confirm_delete.html">Delete Store</a></li>
+                            <li><a class="dropdown-item" href="vendor_product_list.html">Vendor Products</a></li>
+                            <li><a class="dropdown-item" href="vendor_product_form.html">Vendor Product Form</a></li>
+                            <li><a class="dropdown-item" href="vendor_product_confirm_delete.html">Vendor Delete Product</a></li>
+                            <li><a class="dropdown-item" href="vendor_order_list.html">Incoming Orders</a></li>
+                            <li><a class="dropdown-item" href="vendor_order_detail.html">Vendor Order Detail</a></li>
+                            <li><a class="dropdown-item" href="vendor_orders.html">Order Fulfillment</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Catalog &amp; Admin</h6></li>
+                            <li><a class="dropdown-item" href="product_detail.html">Product Detail</a></li>
+                            <li><a class="dropdown-item" href="product_form.html">Product Form</a></li>
+                            <li><a class="dropdown-item" href="product_confirm_delete.html">Delete Product</a></li>
+                            <li><a class="dropdown-item" href="checkout.html">Checkout</a></li>
+                            <li><a class="dropdown-item" href="admin_moderation_queue.html">Moderation Queue</a></li>
+                            <li><a class="dropdown-item" href="admin_vendor_list.html">Vendor Applications</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="login.html">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="register.html">Register</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row justify-content-center mt-2 mb-5">
+            <div class="col-md-8 col-lg-6">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h3 class="card-title text-center mb-4">Add Product Listing</h3>
+                        <p class="text-muted small text-center">Store: <strong>Highveld Roasters</strong></p>
+
+                        <form action="vendor_dashboard.html" method="get" novalidate>
+                            <div class="mb-3">
+                                <label for="id_name" class="form-label">Product Name</label>
+                                <input type="text" class="form-control" id="id_name" value="Single-Origin Ethiopian Beans" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="id_category" class="form-label">Category</label>
+                                <select class="form-select" id="id_category">
+                                    <option selected>Specialty Coffee &amp; Tea</option>
+                                    <option>Leather &amp; Accessories</option>
+                                    <option>Ceramics &amp; Homeware</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="id_description" class="form-label">Description</label>
+                                <textarea class="form-control" id="id_description" rows="3">Small-batch washed Yirgacheffe whole beans roasted weekly.</textarea>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="id_price" class="form-label">Base Price (R)</label>
+                                    <input type="number" step="0.01" class="form-control" id="id_price" value="240.00">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="id_stock" class="form-label">Stock Quantity</label>
+                                    <input type="number" class="form-control" id="id_stock" value="24">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="id_image" class="form-label">Product Image</label>
+                                <input type="file" class="form-control" id="id_image">
+                            </div>
+
+                            <div class="d-grid gap-2 mt-4">
+                                <button type="submit" class="btn btn-success">Save Product</button>
+                                <a href="vendor_dashboard.html" class="btn btn-outline-secondary">Back to Dashboard</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

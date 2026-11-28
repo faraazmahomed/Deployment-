@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Shopity</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Shopity Marketplace</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link " href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="product_catalog.html">Catalog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="buyer_orders.html">Orders</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="cart_detail.html">Cart</a>
+                    </li>
+                </ul>
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item me-lg-3">
+                        <span class="badge bg-secondary">Demo User · Vendor &amp; Buyer</span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="buyer_dashboard.html">Buyer Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold text-warning " href="vendor_dashboard.html">Vendor Dashboard</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-light" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            All Pages
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">Vendor Management</h6></li>
+                            <li><a class="dropdown-item" href="vendor_dashboard.html">Vendor Dashboard</a></li>
+                            <li><a class="dropdown-item" href="store_form.html">Create / Edit Store</a></li>
+                            <li><a class="dropdown-item" href="store_detail.html">Storefront View</a></li>
+                            <li><a class="dropdown-item" href="store_confirm_delete.html">Delete Store</a></li>
+                            <li><a class="dropdown-item" href="vendor_product_list.html">Vendor Products</a></li>
+                            <li><a class="dropdown-item" href="vendor_product_form.html">Vendor Product Form</a></li>
+                            <li><a class="dropdown-item" href="vendor_product_confirm_delete.html">Vendor Delete Product</a></li>
+                            <li><a class="dropdown-item" href="vendor_order_list.html">Incoming Orders</a></li>
+                            <li><a class="dropdown-item" href="vendor_order_detail.html">Vendor Order Detail</a></li>
+                            <li><a class="dropdown-item" href="vendor_orders.html">Order Fulfillment</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Catalog &amp; Admin</h6></li>
+                            <li><a class="dropdown-item" href="product_detail.html">Product Detail</a></li>
+                            <li><a class="dropdown-item" href="product_form.html">Product Form</a></li>
+                            <li><a class="dropdown-item" href="product_confirm_delete.html">Delete Product</a></li>
+                            <li><a class="dropdown-item" href="checkout.html">Checkout</a></li>
+                            <li><a class="dropdown-item" href="admin_moderation_queue.html">Moderation Queue</a></li>
+                            <li><a class="dropdown-item" href="admin_vendor_list.html">Vendor Applications</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="login.html">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="register.html">Register</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="container py-2" style="max-width: 900px;">
+            <h2 class="mb-4">Your Shopping Cart</h2>
+
+            <div class="card shadow-sm mb-4">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Price</th>
+                                    <th>Quantity</th>
+                                    <th>Subtotal</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="fw-bold">Single-Origin Ethiopian Beans</div>
+                                        <small class="text-muted">Store: Highveld Roasters</small>
+                                    </td>
+                                    <td>R240.00</td>
+                                    <td>
+                                        <form onsubmit="event.preventDefault(); alert('Static preview: Cart quantity updated.');" class="d-inline">
+                                            <input type="number" name="quantity" value="2" min="1" class="form-control form-control-sm d-inline-block" style="width: 70px;">
+                                            <button type="submit" class="btn btn-sm btn-outline-secondary ms-1">Update</button>
+                                        </form>
+                                    </td>
+                                    <td>R480.00</td>
+                                    <td class="text-end">
+                                        <button type="button" class="btn btn-sm btn-outline-danger" onclick="alert('Static preview: Item removed.')">Remove</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="fw-bold">Speckled Stoneware Mug Set</div>
+                                        <small class="text-muted">Store: Kiln &amp; Clay</small>
+                                    </td>
+                                    <td>R420.00</td>
+                                    <td>
+                                        <form onsubmit="event.preventDefault(); alert('Static preview: Cart quantity updated.');" class="d-inline">
+                                            <input type="number" name="quantity" value="1" min="1" class="form-control form-control-sm d-inline-block" style="width: 70px;">
+                                            <button type="submit" class="btn btn-sm btn-outline-secondary ms-1">Update</button>
+                                        </form>
+                                    </td>
+                                    <td>R420.00</td>
+                                    <td class="text-end">
+                                        <button type="button" class="btn btn-sm btn-outline-danger" onclick="alert('Static preview: Item removed.')">Remove</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="3" class="text-end fw-bold">Total:</td>
+                                    <td colspan="2" class="fw-bold">R900.00</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="product_catalog.html" class="btn btn-outline-secondary">&larr; Continue Shopping</a>
+                <a href="checkout.html" class="btn btn-success btn-lg">Proceed to Checkout</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
